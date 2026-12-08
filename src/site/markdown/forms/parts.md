@@ -103,11 +103,35 @@ A currency input to enter monetary values.
 
 <img class="screenshot" src="item-currency.png" />
 
-The currency input/output format is resolved by the user language settings. This language setting can be overwritten by using the option 'language'
+By default, a currency value is displayed with exactly 2 fraction digits (e.g. `1.234,50`).
+
+### Locale
+
+The input/output format (decimal and grouping separators) is resolved from the user's language settings. You can overwrite this setting with the option `locale`:
 
 ```xml
-   <item name="invoice.total" type="currency"  label="Ammount CHF:"
+   <item name="invoice.total" type="currency" label="Amount CHF:"
          required="true" options="locale=de_CH" />
+```
+
+### Fraction Digits
+
+Some values, such as unit prices, need more than 2 fraction digits (e.g. `1,2751`). You can set the maximum number of fraction digits with the option `maxFractionDigits`. The minimum always stays at 2.
+
+```xml
+   <item name="invoice.unitprice" type="currency" label="Unit Price:"
+         options="maxFractionDigits=4" />
+```
+
+With this setting, `1,2751` is displayed and stored with all 4 digits, while `1,5` is still displayed as `1,50`.
+
+**Note:** Without this option, all digits after the second fraction digit are rounded when the value is displayed. If the form is saved again, the rounded value is stored and the extra digits are lost. Always set `maxFractionDigits` for fields that need more than 2 fraction digits.
+
+You can combine both options:
+
+```xml
+   <item name="invoice.unitprice" type="currency" label="Unit Price CHF:"
+         options="locale=de_CH;maxFractionDigits=4" />
 ```
 
 ## IBAN / BIC Input
