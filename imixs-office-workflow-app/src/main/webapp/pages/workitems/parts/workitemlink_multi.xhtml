@@ -26,7 +26,7 @@
 			<table class="workitemlinktable">
 				<!-- Use Fallback for worktiemlink parts without an item name -->
 				<ui:param name="referredWorkitems"
-					value="#{(empty item.name)?workitemLinkController.getReferencesOutbound(options):workitemLinkController.getReferencesOutboundByIds(workitem.itemList[item.name])}" />
+					value="#{(empty item.name)?workitemLinkController.getReferencesOutbound(options):workitemLinkController.getReferencesOutboundByIds(workitem.itemList[item.name],options)}" />
 				<ui:repeat var="workitem_ref" value="#{referredWorkitems}">
 					<tr>
 						<td style="width: 100%;">

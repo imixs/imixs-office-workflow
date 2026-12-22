@@ -374,8 +374,8 @@ public class WorkitemLinkController implements Serializable {
 
     /**
      * This method returns a list of all workItems holding a reference to the
-     * current workItem.
-     * If the filter is set the processID will be tested for the filter regex
+     * current workItem. If the filter is set the processID will be tested for the
+     * filter regex
      * 
      * @return
      * @param filter
@@ -437,12 +437,20 @@ public class WorkitemLinkController implements Serializable {
      * 
      * @return - list of ItemCollection with matches the given ids
      */
-    public List<ItemCollection> getReferencesOutboundByIds(List<String> ids) {
+    public List<ItemCollection> getReferencesOutboundByIds(List<String> ids, String filter) {
         List<ItemCollection> result = new ArrayList<ItemCollection>();
         for (String id : ids) {
             ItemCollection refItemCol = workflowService.getWorkItem(id);
             if (refItemCol != null) {
-                result.add(refItemCol);
+
+                if (filter != null && !filter.isEmpty()) {
+                    // test filter
+                    if (WorkitemHelper.matches(refItemCol, filter)) {
+                        result.add(refItemCol);
+                    }
+                } else {
+                    result.add(refItemCol);
+                }
             }
         }
         return result;
