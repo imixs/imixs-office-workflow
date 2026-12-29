@@ -19,3 +19,61 @@
 	cursor: pointer;
 	color: #428bca;
 }
+
+/* Lock the page layout while the office editor is open */
+body.wopi-active #imixs-content {
+	display: flex;
+	flex-direction: column;
+	flex: 1 1 auto;
+	min-height: 0;
+	overflow: hidden;
+}
+
+body.wopi-active #imixs-history,
+body.wopi-active #wopi_controlls {
+	flex: 0 0 auto;
+}
+
+body.wopi-active #imixs-main,
+body.wopi-active #workitem_form {
+	display: flex;
+	flex-direction: column;
+	flex: 1 1 auto;
+	min-height: 0;
+}
+
+body.wopi-active #imixs-main {
+	padding-bottom: 5px;
+}
+
+body.wopi-active .imixs-workitem {
+	flex: 1 1 auto;
+	min-height: 0;
+}
+
+body.wopi-active .imixs-workitem-form {
+	display: flex;
+	flex-direction: column;
+	min-height: 0;
+	margin-bottom: 0;
+}
+
+body.wopi-active .imixs-form-plane {
+	display: none;
+}
+
+body.wopi-active #wopi_canvas {
+	flex: 1 1 auto;
+	min-height: 0;
+}
+
+/* overrides the inline height set by imixs-wopi.js */
+body.wopi-active #wopi-iframe {
+	height: 100% !important;
+}
+
+/* the chronicle keeps its own scrollbar */
+body.wopi-active .imixs-workitem-chronicle {
+	min-height: 0;
+	overflow-y: auto;
+}

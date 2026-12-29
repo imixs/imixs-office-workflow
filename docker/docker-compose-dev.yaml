@@ -26,12 +26,33 @@ services:
 
       ASYNCEVENT_PROCESSOR_ENABLED: "true"
       ASYNCEVENT_PROCESSOR_INITIALDELAY: "5000"
+
+      # Collabora integration
+      WOPI_PUBLIC_ENDPOINT: "http://localhost:9980"
+      WOPI_DISCOVERY_ENDPOINT: "http://collabora:9980/hosting/discovery"
+      WOPI_HOST_ENDPOINT: "http://app:8080/api/wopi/"
+      WOPI_TEMPLATES: "/wopi/templates"
+      COLLABORA_CONVERTER_URL: "http://localhost:9980/cool/convert-to"
+
     ports:
       - "8080:8080"
       - "9990:9990"
       - "8787:8787"
     volumes:
       - ./deployments:/opt/jboss/wildfly/standalone/deployments/
+
+  #######################
+  # collabora Office Online
+  #######################
+  collabora:
+    image: collabora/code:26.04.7.1.1
+    ports:
+      - "9980:9980"
+    environment:
+      - username=admin
+      - password=adminadmin
+      - extra_params=--o:ssl.enable=false
+      - aliasgroup1=http://app:8080
 
   # imixsadmin:
   #   image: imixs/imixs-admin

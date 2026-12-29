@@ -76,6 +76,7 @@ function openWopiViewer(url,filename, discardMessage) {
 	$('#imixs_workitem_form_id').hide();
 	// open viewer...	
 	$('#wopi_controlls').show();	
+	$('body').addClass('wopi-active');
 	imixsWopi.openViewer('wopi_canvas', url, filename);
 }
 
@@ -101,6 +102,7 @@ function closeWopiViewer() {
 	if ($('#wopi_controlls').is(":visible")) {
 		//console.log("close ");
 		$('#wopi_controlls').hide();
+		$('body').removeClass('wopi-active');
 		imixsWopi.closeViewer();
 		// show workflow form
 		$('#imixs_workitem_form_id').show();
