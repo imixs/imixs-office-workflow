@@ -155,9 +155,8 @@
 		function openRefWorkitemDoc(file_link,file_name) {
 			// test if we have a pdf file
 			const _file=file_link.toLowerCase();
-			if (_file.endsWith('.pdf') || _file.endsWith('.jpg') || _file.endsWith('.gif') || _file.endsWith('.png') ) {
-				// Auto Open documentPreview Mode
-				imixsOfficeWorkitem.showDocumentPreview();
+			if (_file.endsWith('.pdf') || _file.endsWith('.jpg') || _file.endsWith('.jpeg') || _file.endsWith('.gif') || _file.endsWith('.png') ) {
+				// showDocument opens the preview and scales images to the preview width
 			    imixsOfficeWorkitem.showDocument(file_name, file_link);
 			     // cancel link
 				return false;

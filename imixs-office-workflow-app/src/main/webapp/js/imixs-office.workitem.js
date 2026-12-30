@@ -7,7 +7,8 @@ var months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug",
 	"Sep", "Okt", "Nov", "Dec"];
 var documentPreview;				// active document preview element
 var documentPreviewIframe;  		// active iFrame
-var documentPreviewTypes=".pdf;.jpg;.png;.gif";
+var documentPreviewTypes=".pdf;.jpg;.jpeg;.png;.gif";
+var documentPreviewBlobUrl = null;	// blob URL of the image wrapper page shown in the preview
 var isWorkitemLoading = true; 		// indicates if the workitem is still loading
 var chornicleSize = 1;				// default chronicle size (33%)
 var chroniclePreview = true; 		// indicates if documents should be shown in the chronicle column
@@ -227,9 +228,26 @@ IMIXS.org.imixs.workflow.workitem = (function () {
 				title = title.substring(0, 64) + "...";
 			}
 			$('.document-title', documentPreview).text(title);
+			// the deeplink always points to the original file
 			$('.document-deeplink', documentPreview).attr( 'href',link);
-			//documentPreviewURL = link;
-			documentPreviewIframe.contentWindow.location.replace(link);		
+
+			// release the previous blob URL to avoid memory leaks
+			if (documentPreviewBlobUrl) {
+				URL.revokeObjectURL(documentPreviewBlobUrl);
+				documentPreviewBlobUrl = null;
+			}
+			var previewUrl = link;
+			if (/\.(jpe?g|png|gif)$/i.test(link)) {
+				// wrap the image into a small HTML page that scales it to the iframe width
+				var absoluteUrl = new URL(link, window.location.href).href;
+				var html = '<!DOCTYPE html><html><head><style>'
+					+ 'html,body{margin:0;padding:0;background:#fff;}'
+					+ 'img{display:block;width:100%;height:auto;}'
+					+ '</style></head><body><img src="' + absoluteUrl + '" alt=""></body></html>';
+				documentPreviewBlobUrl = URL.createObjectURL(new Blob([html], { type: 'text/html' }));
+				previewUrl = documentPreviewBlobUrl;
+			}
+			documentPreviewIframe.contentWindow.location.replace(previewUrl);
 			$('.document-nav').show();
 		},
 		downloadDocument = function (element) {
