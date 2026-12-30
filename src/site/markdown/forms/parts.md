@@ -134,6 +134,14 @@ You can combine both options:
          options="locale=de_CH;maxFractionDigits=4" />
 ```
 
+## Number Input
+
+A number input to enter numeric values.
+
+```xml
+    <item name="invoice.count" type="number" label="count" />
+```
+
 ## IBAN / BIC Input
 
 IBAN / BIC input with automatic validation.
